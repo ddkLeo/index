@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 2160px;
+    height: 3840px;
+    background-color: #000;
+    overflow: hidden;
+  }
+
+  /* 2160x3840 電子看板滿版容器 */
+  .board {
+    position: relative;
+    width: 2160px;
+    height: 3840px;
+    background-image: url('bg.png'); /* 這裡放修掉娃娃後的背景圖 */
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+
+  /* 家扶娃娃的位置與動畫設定（依 2160x3840 看板比例等比放大，可自行微調） */
+  .ccf-doll {
+    position: absolute;
+    right: 97px;    /* 約原 45px * 2.16 */
+    top: 1900px;    /* 約原 635px * 3.55 */
+    width: 520px;   /* 約原 170px * 2.16 */
+    transform-origin: bottom center;
+    animation: happyPaperFlip 3.6s ease-in-out infinite;
+  }
+
+  /* 開心跳躍搖擺 + 紙片人水平翻轉 */
+  @keyframes happyPaperFlip {
+    0% {
+      transform: translateY(0) rotate(0deg) scaleX(1);
+    }
+    12.5% {
+      transform: translateY(-24px) rotate(-4deg) scaleX(1);
+    }
+    25% {
+      transform: translateY(0) rotate(0deg) scaleX(1);
+    }
+    37.5% {
+      transform: translateY(-20px) rotate(4deg) scaleX(-1);
+    }
+    50% {
+      transform: translateY(0) rotate(0deg) scaleX(-1);
+    }
+    62.5% {
+      transform: translateY(-24px) rotate(4deg) scaleX(-1);
+    }
+    75% {
+      transform: translateY(0) rotate(0deg) scaleX(-1);
+    }
+    87.5% {
+      transform: translateY(-20px) rotate(-4deg) scaleX(1);
+    }
+    100% {
+      transform: translateY(0) rotate(0deg) scaleX(1);
+    }
+  }
+
+  /* ht.png 左右交替出現與消失設定 */
+  .ht-item {
+    position: absolute;
+    top: 1500px;    /* 約原 520px * 3.55 */
+    width: 520px;   /* 約原 200px * 2.16 */
+    opacity: 0;
+    animation: leftRightAppear 2s ease-in-out infinite;
+  }
+
+  /* 左邊出現消失 -> 瞬間換到右邊出現消失 -> 重複 */
+  @keyframes leftRightAppear {
+    /* 0% ~ 45%：在左邊出現並消失 */
+    0% {
+      left: 1390px;
+      right: auto;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    10%, 35% {
+      left: 1390px;
+      right: auto;
+      opacity: 1;
+      transform: scale(1);
+    }
+    45% {
+      left: 1390px;
+      right: auto;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    /* 45.01% ~ 50%：透明度為 0 時悄悄切換到右邊座標 */
+    45.01%, 50% {
+      left: auto;
+      right: -130px;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    /* 50% ~ 95%：在右邊出現並消失 */
+    60%, 85% {
+      left: auto;
+      right: -130px;
+      opacity: 1;
+      transform: scale(1);
+    }
+    95%, 100% {
+      left: auto;
+      right: -130px;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="board">
+    <!-- 左右交替出現的 ht.png -->
+    <img src="ht.png" alt="裝飾圖" class="ht-item">
+
+    <!-- 這裡放去背後的家扶娃娃圖片 -->
+    <img src="doll.png" alt="家扶娃娃" class="ccf-doll">
+  </div>
+
+</body>
+</html>
