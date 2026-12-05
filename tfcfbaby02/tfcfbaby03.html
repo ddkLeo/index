@@ -4,28 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  body {
+  html, body {
     margin: 0;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #000; /* 看板周圍若留邊時的底色，可依需求改成 #f0f0f0 或背景色 */
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000; /* 留邊底色，可依 bg.png 邊緣色調整 */
     overflow: hidden;
   }
 
-  /* 看板主容器：維持你原本調好座標的 1000x1080 基準比例，由下方 JS 自動等比縮放 */
+  /* 看板主容器：以 1000x1080 為基準，從左上/上方對齊並等比縮放置中 */
   .board {
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 1000px;
     height: 1080px;
-    flex-shrink: 0;
     background-image: url('bg.png');
     background-size: cover;
     background-position: center;
     overflow: hidden;
-    transform-origin: center center;
+    transform-origin: top left;
   }
 
   /* 家扶娃娃的位置與動畫設定 */
@@ -140,14 +139,20 @@
       const baseW = 1000;
       const baseH = 1080;
 
-      const scaleX = window.innerWidth / baseW;
-      const scaleY = window.innerHeight / baseH;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
 
-      // Math.min：完整顯示整張 1000x1080 畫面不裁切（電腦與看板都能看到完整內容）
-      // 若在直式電子看板上希望「撐滿上下不留黑邊（左右會微裁切）」，可將 Math.min 改為 Math.max
-      const scale = Math.min(scaleX, scaleY);
+      // 完整顯示整張 1000x1080 畫面，上下左右都不會被切掉
+      const scale = Math.min(vw / baseW, vh / baseH);
 
-      board.style.transform = `scale(${scale})`;
+      const scaledW = baseW * scale;
+      const scaledH = baseH * scale;
+
+      // 計算水平與垂直置中位移（保證 >= 0，不會超出上方或左側）
+      const offsetX = Math.max(0, (vw - scaledW) / 2);
+      const offsetY = Math.max(0, (vh - scaledH) / 2);
+
+      board.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
     }
 
     window.addEventListener('resize', fitBoardToScreen);
