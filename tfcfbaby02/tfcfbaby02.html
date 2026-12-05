@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+  }
+
+  /* 看板主容器，比例與原圖一致 */
+  .board {
+    position: relative;
+    width: 1000px;  /* 可依實際螢幕解析度調整 */
+    height: 1080px;
+    background-image: url('bg.png'); /* 這裡放修掉娃娃後的背景圖 */
+    background-size: cover;
+    overflow: hidden;
+  }
+
+  /* 家扶娃娃的位置與動畫設定 */
+  .ccf-doll {
+    position: absolute;
+    right: 45px;    /* 調整娃娃左右位置 */
+    top: 635px;     /* 調整娃娃上下位置 */
+    width: 170px;   /* 調整娃娃大小 */
+    transform-origin: bottom center; /* 設定旋轉中心點在腳底，搖擺才自然 */
+    animation: happyJump 1.2s ease-in-out infinite;
+  }
+
+  /* 定義開心跳躍搖擺的關鍵影格 */
+  @keyframes happyJump {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-12px) rotate(-4deg); /* 往上跳並微向左傾 */
+    }
+    50% {
+      transform: translateY(0) rotate(0deg);
+    }
+    75% {
+      transform: translateY(-8px) rotate(4deg);  /* 再跳一下微向右傾 */
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="board">
+    <!-- 這裡放去背後的家扶娃娃圖片 -->
+    <img src="doll.png" alt="家扶娃娃" class="ccf-doll">
+  </div>
+
+</body>
+</html>
