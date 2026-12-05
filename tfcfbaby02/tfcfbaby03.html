@@ -2,37 +2,43 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
   body {
     margin: 0;
+    width: 100vw;
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    background-color: #f0f0f0;
+    background-color: #000; /* 看板周圍若留邊時的底色，可依需求改成 #f0f0f0 或背景色 */
+    overflow: hidden;
   }
 
-  /* 看板主容器，比例與原圖一致 */
+  /* 看板主容器：維持你原本調好座標的 1000x1080 基準比例，由下方 JS 自動等比縮放 */
   .board {
     position: relative;
-    width: 1000px;  /* 可依實際螢幕解析度調整 */
+    width: 1000px;
     height: 1080px;
-    background-image: url('bg.png'); /* 這裡放修掉娃娃後的背景圖 */
+    flex-shrink: 0;
+    background-image: url('bg.png');
     background-size: cover;
+    background-position: center;
     overflow: hidden;
+    transform-origin: center center;
   }
 
   /* 家扶娃娃的位置與動畫設定 */
   .ccf-doll {
     position: absolute;
     right: 45px;    /* 調整娃娃左右位置 */
-    top: 635px;     /* 調整娃娃上下位置 */
+    top: 515px;     /* 調整娃娃上下位置 */
     width: 170px;   /* 調整娃娃大小 */
-    transform-origin: bottom center; /* 設定旋轉中心點在腳底，搖擺與翻面才自然 */
+    transform-origin: bottom center;
     animation: happyPaperFlip 3.6s ease-in-out infinite;
   }
 
-  /* 結合「開心跳躍搖擺」與「紙片人水平翻轉（高不變、寬變窄至鏡像）」 */
+  /* 開心跳躍搖擺 + 紙片人水平翻轉 */
   @keyframes happyPaperFlip {
     0% {
       transform: translateY(0) rotate(0deg) scaleX(1);
@@ -44,11 +50,9 @@
       transform: translateY(0) rotate(0deg) scaleX(1);
     }
     37.5% {
-      /* 跳躍同時壓扁寬度並翻轉成鏡像 (-1) */
       transform: translateY(-10px) rotate(4deg) scaleX(-1);
     }
     50% {
-      /* 保持鏡像正面 */
       transform: translateY(0) rotate(0deg) scaleX(-1);
     }
     62.5% {
@@ -58,7 +62,6 @@
       transform: translateY(0) rotate(0deg) scaleX(-1);
     }
     87.5% {
-      /* 再次壓扁寬度翻回原本正面 (1) */
       transform: translateY(-10px) rotate(-4deg) scaleX(1);
     }
     100% {
@@ -69,7 +72,7 @@
   /* ht.png 左右交替出現與消失設定 */
   .ht-item {
     position: absolute;
-    top: 520px;     /* 調整 ht.png 的垂直高度位置 */
+    top: 380px;     /* 調整 ht.png 的垂直高度位置 */
     width: 200px;   /* 調整 ht.png 的大小 */
     opacity: 0;
     animation: leftRightAppear 2s ease-in-out infinite;
@@ -79,7 +82,7 @@
   @keyframes leftRightAppear {
     /* 0% ~ 45%：在左邊出現並消失 */
     0% {
-      left: 690px;       /* 左邊位置 */
+      left: 690px;
       right: auto;
       opacity: 0;
       transform: scale(0.9);
@@ -100,8 +103,8 @@
     /* 45.01% ~ 50%：透明度為 0 時悄悄切換到右邊座標 */
     45.01%, 50% {
       left: auto;
-      right: -60px;      /* 右邊位置 */
-      opacit: 0;
+      right: -60px;
+      opacity: 0;
       transform: scale(0.9);
     }
 
@@ -123,13 +126,34 @@
 </head>
 <body>
 
-  <div class="board">
+  <div class="board" id="board">
     <!-- 左右交替出現的 ht.png -->
     <img src="ht.png" alt="裝飾圖" class="ht-item">
 
     <!-- 這裡放去背後的家扶娃娃圖片 -->
     <img src="doll.png" alt="家扶娃娃" class="ccf-doll">
   </div>
+
+  <script>
+    function fitBoardToScreen() {
+      const board = document.getElementById('board');
+      const baseW = 1000;
+      const baseH = 1080;
+
+      const scaleX = window.innerWidth / baseW;
+      const scaleY = window.innerHeight / baseH;
+
+      // Math.min：完整顯示整張 1000x1080 畫面不裁切（電腦與看板都能看到完整內容）
+      // 若在直式電子看板上希望「撐滿上下不留黑邊（左右會微裁切）」，可將 Math.min 改為 Math.max
+      const scale = Math.min(scaleX, scaleY);
+
+      board.style.transform = `scale(${scale})`;
+    }
+
+    window.addEventListener('resize', fitBoardToScreen);
+    window.addEventListener('load', fitBoardToScreen);
+    fitBoardToScreen();
+  </script>
 
 </body>
 </html>
