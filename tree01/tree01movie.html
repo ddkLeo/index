@@ -20,10 +20,39 @@
 </head>
 <body>
 
-    <video autoplay loop muted playsinline>
+    <video id="introVideo" autoplay loop muted playsinline>
         <source src="https://ddkleo.github.io/index/tree01/tree01.MP4" type="video/mp4">
         您的瀏覽器不支援影片播放。
     </video>
+
+    <script>
+        const video = document.getElementById('introVideo');
+        const targetUrl = 'https://ddkleo.github.io/index/dpages03/title03/title03'; // 請改成你要跳轉的網址
+        const delayMs = 15000; // 15 秒（單位為毫秒）
+
+        let hasScheduled = false;
+
+        function scheduleRedirect() {
+            if (hasScheduled) return;
+            hasScheduled = true;
+
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, delayMs);
+        }
+
+        // 當影片開始播放時開始計算 15 秒
+        video.addEventListener('playing', scheduleRedirect);
+
+        // 備援機制：若因瀏覽器政策或網路延遲未觸發 playing，網頁載入後最多 15 秒也會跳轉
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if (!hasScheduled) {
+                    window.location.href = targetUrl;
+                }
+            }, delayMs);
+        });
+    </script>
 
 </body>
 </html>
