@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聖誕樹與大禮物堆疊</title>
+  <style>
+    /* 設定 2160x3840 垂直螢幕基本畫布 */
+    body {
+      margin: 0;
+      padding: 0;
+      width: 2160px;
+      height: 3840px;
+      background: #0b1d3a;
+      overflow: hidden;
+      position: relative;
+      font-family: sans-serif;
+    }
+
+    /* 你的聖誕樹容器範例 */
+    .tree-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+    
+    .tree-placeholder {
+      font-size: 300px;
+      text-align: center;
+    }
+
+    /* 禮物特效容器：取消 overflow: hidden，避免邊緣被切掉 */
+    .gift-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 2160px;
+      height: 1280px; 
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* 單個禮物的樣式與掉落動畫 */
+    .gift-item {
+      position: absolute;
+      font-size: 450px; /* 稍微調小一點點讓堆疊更自然 (原本 280px) */
+      bottom: -350px;   
+      opacity: 0;
+      transition: bottom 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                  opacity 0.3s ease, 
+                  transform 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 你的聖誕樹區域 -->
+  <div class="tree-container">
+    <div class="tree-placeholder">🎄</div>
+  </div>
+
+  <!-- 2. 禮物掉落容器 -->
+  <div id="giftContainer" class="gift-container"></div>
+
+  <script>
+    const giftContainer = document.getElementById('giftContainer');
+
+    const maxGifts = 50; 
+    let currentGifts = 0;
+
+    function spawnGift() {
+      if (currentGifts >= maxGifts) {
+        clearInterval(giftTimer);
+        return;
+      }
+
+      const gift = document.createElement('div');
+      gift.className = 'gift-item';
+      gift.innerText = '🎁';
+
+      // 修正左右邊界：扣掉足夠的寬度 (350px)，避免禮物超出畫面右側被切
+      const randomX = Math.random() * (2160 - 350) + 20;
+      
+      // 修正上下範圍：高度控制在 900px 內，避免貼頂被切
+      const randomBottom = Math.random() * 900; 
+      
+      const randomRotate = Math.random() * 60 - 30; // -30度到30度
+      const randomScale = 0.85 + Math.random() * 0.3; 
+
+      gift.style.left = `${randomX}px`;
+      giftContainer.appendChild(gift);
+
+      setTimeout(() => {
+        gift.style.opacity = '1';
+        gift.style.bottom = `${randomBottom}px`;
+        gift.style.transform = `rotate(${randomRotate}deg) scale(${randomScale})`;
+      }, 50);
+
+      currentGifts++;
+    }
+
+    const giftTimer = setInterval(spawnGift, 250);
+  </script>
+
+</body>
+</html>
