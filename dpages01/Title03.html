@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=2160, height=3840, initial-scale=1.0">
 
-    <!-- 15 秒後跳轉到指定網址 -->
-    <meta http-equiv="refresh" content="15; url=https://ddkleo.github.io/index/tree01/tree01movie.html">
+    <!-- 30 秒後跳轉到指定網址 -->
+    <meta http-equiv="refresh" content="30; url=https://ddkleo.github.io/index/tree01/tree01movie.html">
 
     <title>教室案內 - 數位看板</title>
     <style>
@@ -129,11 +129,11 @@
         <div class="content-card">
             <!-- 這裡隨時可以修改文字內容 -->
             
-	    <br></br>
-            <br></br>
-	    <br></br>
+            <br><br>
+            <br><br>
+            <br><br>
             <h1 class="title-gradient">教室服務方案</h1>
-	    <br></br>
+            <br><br>
 
             <h2 class="subtitle-neon"></h2>
             
@@ -151,10 +151,9 @@
             </div>
             <div class="description">
             </div>
-            <br></br>
-	    <br></br>
+            <br><br>
+            <br><br>
 
-        </div>
         </div>
     </div>
 
@@ -165,15 +164,29 @@
             'https://ddkleo.github.io/index/dpages01/xcm02.gif',
             'https://ddkleo.github.io/index/dpages01/xcm03.gif',
             'https://ddkleo.github.io/index/dpages01/xcm04.gif',
+            'https://ddkleo.github.io/index/dpages01/GIF01.gif',
+            'https://ddkleo.github.io/index/dpages01/GIF02.gif',
+            'https://ddkleo.github.io/index/dpages01/GIF04.gif',
+            'https://ddkleo.github.io/index/dpages01/yuletree02.gif',
             'https://ddkleo.github.io/index/dpages01/xcm05.gif'
-
         ];
+
+        let lastIndex = -1;
 
         function setRandomBackground() {
             const sharedBg = document.getElementById('shared-bg');
             if (gifList.length > 0) {
-                // 隨機挑選其中一個 GIF
-                const randomIndex = Math.floor(Math.random() * gifList.length);
+                let randomIndex;
+                // 若有多張圖片，避免連續兩次抽到同一張
+                if (gifList.length > 1) {
+                    do {
+                        randomIndex = Math.floor(Math.random() * gifList.length);
+                    } while (randomIndex === lastIndex);
+                } else {
+                    randomIndex = 0;
+                }
+                lastIndex = randomIndex;
+
                 const selectedGif = gifList[randomIndex];
                 sharedBg.style.backgroundImage = `url(${selectedGif})`;
             }
@@ -182,8 +195,8 @@
         // 頁面載入時隨機套用一個背景
         setRandomBackground();
 
-        // 【選填】如果你希望電子看板開著不動時，每隔一段時間（例如 10 分鐘）自動再隨機換另一個 GIF 背景，可以取消下面這行的註解：
-        // setInterval(setRandomBackground, 600000); // 600000 毫秒 = 10 分鐘
+        // 每 15 秒（15000 毫秒）自動隨機更換一次背景 GIF
+        setInterval(setRandomBackground, 15000);
     </script>
 
 </body>
